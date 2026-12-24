@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050b1c">
+<title>NEXA TALK | AI Assistant</title>
+<style>
+:root{--bg:#050b1c;--blue:#1677ff;--cyan:#45d9ff;--orange:#ff8a24;--muted:#9bb1d2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Segoe UI,Arial,sans-serif;min-height:100vh;color:#fff;background:radial-gradient(circle at 20% 10%,#12356c 0,transparent 35%),radial-gradient(circle at 80% 80%,#132b59 0,transparent 38%),#050b1c;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(120deg,transparent,#0c5ac21a,transparent);background-size:200% 200%;animation:bgflow 12s ease infinite}
+@keyframes bgflow{50%{background-position:100% 100%}}
+button,input{font:inherit}button{cursor:pointer;border:0}
+header{height:76px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff16;background:#050b1cbb;backdrop-filter:blur(18px);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:14px}.brand h1{font-size:21px;letter-spacing:3px}.brand p{font-size:10px;color:#9db9df;margin-top:4px}
+.header-right{display:flex;align-items:center;gap:14px;color:#d5e6ff;font-size:13px}
+.logout{display:none;padding:10px 15px;border-radius:10px;color:white;background:#ffffff16;border:1px solid #ffffff24}
+.nexa-mark{width:48px;height:48px;position:relative;display:grid;place-items:center;flex:none;filter:drop-shadow(0 0 15px #168cff80)}
+.nexa-core{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#37dfff,#1267ed 55%,#092c78);border:1px solid #a7edff99;box-shadow:inset 0 2px 8px #ffffff70,0 7px 18px #006dff55;transform:rotate(-12deg);animation:corefloat 3s ease-in-out infinite}
+.nexa-core span{font-size:23px;font-weight:900;color:white;transform:rotate(12deg);text-shadow:0 2px 5px #00275b}
+.talk-orbit{position:absolute;inset:-4px;border:1px solid #ff9b48a8;border-radius:50%;animation:orbitspin 5s linear infinite}
+.talk-orbit:before{content:"";position:absolute;width:7px;height:7px;background:#ff9a38;border-radius:50%;top:4px;left:7px;box-shadow:0 0 12px #ff9a38}
+.talk-word{position:absolute;inset:-9px;animation:orbitspin 8s linear infinite reverse}
+.talk-word:after{content:"T A L K";position:absolute;top:-4px;left:50%;transform:translateX(-50%);font-size:8px;font-weight:900;letter-spacing:2px;color:#ffc28c;text-shadow:0 0 8px #ff7a20}
+@keyframes orbitspin{to{transform:rotate(360deg)}}@keyframes corefloat{50%{transform:rotate(-5deg) translateY(-3px)}}
+#loader{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,#123d7d,#050b1c 65%);transition:opacity .6s,visibility .6s}
+#loader.hide{opacity:0;visibility:hidden}
+.loader-content{text-align:center;display:grid;justify-items:center;gap:22px}
+.loader-logo{width:138px;height:138px;position:relative;display:grid;place-items:center;perspective:700px}
+.loader-logo .nexa-core{width:94px;height:94px;border-radius:28px;animation:loader3d 2.8s ease-in-out infinite;box-shadow:inset 0 5px 18px #ffffff8a,0 20px 55px #087cff90}
+.loader-logo .nexa-core span{font-size:53px}
+.loader-logo .talk-orbit{inset:1px;border-width:2px;animation-duration:4s}
+.loader-logo .talk-word{inset:-10px;animation-duration:6s}
+.loader-logo .talk-word:after{font-size:13px;letter-spacing:4px;top:-7px}
+.loader-ring{position:absolute;inset:-18px;border:1px solid #3bcaff55;border-radius:50%;transform:rotateX(68deg);animation:ring3d 3s linear infinite}
+.loader-ring:after{content:"";position:absolute;width:10px;height:10px;background:#4de2ff;border-radius:50%;top:10px;left:20px;box-shadow:0 0 20px #4de2ff}
+@keyframes loader3d{0%,100%{transform:rotateY(-18deg) rotateX(10deg) translateY(0)}50%{transform:rotateY(18deg) rotateX(-10deg) translateY(-9px)}}
+@keyframes ring3d{to{transform:rotateX(68deg) rotateZ(360deg)}}
+.loader-content h2{letter-spacing:6px;font-size:23px}.loader-content p{font-size:12px;color:#a9c7ef;letter-spacing:2px}.loader-dots:after{content:"";animation:dots 1.3s steps(4,end) infinite}@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%,100%{content:"..."}}
+#authScreen{min-height:calc(100vh - 130px);display:flex;align-items:center;justify-content:center;padding:28px}
+.auth-card{width:100%;max-width:420px;padding:34px;border-radius:24px;background:#091a35d9;border:1px solid #ffffff20;box-shadow:0 24px 80px #0007;backdrop-filter:blur(22px)}
+.auth-logo{display:flex;justify-content:center;margin-bottom:20px}.auth-card h2{text-align:center;font-size:26px}.subtitle{text-align:center;color:#a8c0e1;font-size:13px;margin:10px 0 25px}
+.tabs{display:flex;padding:5px;background:#ffffff0d;border-radius:11px;margin-bottom:20px}.tabs button{width:50%;padding:11px;border-radius:8px;background:transparent;color:#b9cbe5}.tabs button.active{background:linear-gradient(100deg,#126fff,#20baff);color:#fff;font-weight:700}
+.auth-card input{width:100%;padding:14px;margin-bottom:13px;border:1px solid #ffffff25;background:#ffffff0c;border-radius:10px;color:white;outline:none}.auth-card input:focus,#userInput:focus{border-color:#31baff}
+.primary{width:100%;padding:14px;border-radius:10px;background:linear-gradient(100deg,#0876ff,#24bfff);color:white;font-weight:700;box-shadow:0 8px 24px #087cff40}
+#authMessage{text-align:center;color:#ffb5a5;font-size:12px;min-height:18px;margin-top:14px}
+#chatScreen{display:none;max-width:1080px;margin:28px auto;padding:0 18px}
+.chat-box{height:min(730px,calc(100vh - 145px));min-height:470px;display:flex;flex-direction:column;overflow:hidden;border:1px solid #ffffff20;border-radius:22px;background:#06152de8;backdrop-filter:blur(20px);box-shadow:0 20px 70px #0006}
+.chat-top{padding:16px 21px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff17}
+.chat-brand{display:flex;align-items:center;gap:12px}.chat-brand h3{font-size:16px;letter-spacing:1px}.chat-brand p{font-size:11px;color:#67e6b0;margin-top:5px}
+.voice-toggle{padding:10px 13px;border:1px solid #ffffff25;border-radius:9px;color:white;background:#ffffff12;font-size:12px}.voice-toggle.on{border-color:#36d6a0;background:#087c6640}
+#messages{flex:1;overflow-y:auto;padding:22px;display:flex;flex-direction:column;gap:16px;scroll-behavior:smooth}
+.message{max-width:84%;padding:14px 17px;border-radius:15px;font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.user-message{align-self:flex-end;background:linear-gradient(135deg,#075ac4,#087cff);border-bottom-right-radius:4px}
+.bot-message{align-self:flex-start;background:linear-gradient(135deg,#12345e,#0a1b35);border:1px solid #ffffff17;border-bottom-left-radius:4px}
+.message-label{font-size:10px;letter-spacing:1px;font-weight:800;color:#9acaff;margin-bottom:7px}
+.message-actions{display:flex;gap:8px;margin-top:11px}.message-actions button{padding:7px 10px;border-radius:7px;background:#ffffff14;color:#c8e2ff;font-size:11px}
+.typing{display:flex;align-items:center;gap:10px;color:#9dc9ff;font-size:12px;padding:8px}.typing .mini-orbit{width:24px;height:24px;border:2px solid #ff9b48;border-top-color:#32caff;border-radius:50%;animation:orbitspin .8s linear infinite}
+.input-area{padding:15px;border-top:1px solid #ffffff17}.input-row{display:flex;align-items:center;gap:9px}
+#userInput{flex:1;min-width:0;padding:14px;border-radius:12px;border:1px solid #ffffff25;background:#ffffff0c;color:white;outline:none;font-size:14px}
+.action-btn{width:45px;height:45px;border-radius:11px;background:#ffffff14;color:white;font-size:18px}
+.send-btn{height:45px;min-width:84px;padding:0 15px;border-radius:11px;background:linear-gradient(120deg,#ff7a18,#ffad36);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px}
+.send-orbit{width:18px;height:18px;position:relative;border:1.5px solid #fff;border-radius:50%;display:inline-grid;place-items:center;animation:orbitspin 2s linear infinite}
+.send-orbit:before{content:"";position:absolute;width:5px;height:5px;background:#fff;border-radius:50%;top:-3px;left:1px}
+.send-orbit:after{content:"N";font-size:8px;font-weight:900}
+.send-btn:disabled{opacity:.5;cursor:not-allowed}.input-hint{text-align:center;color:#7896b8;font-size:10px;margin-top:9px}
+footer{text-align:center;padding:20px 12px;color:#829bbd;font-size:11px;line-height:1.7}
+@media(max-width:600px){header{height:68px;padding:0 14px}.brand h1{font-size:17px}.brand p{font-size:8px}.brand .nexa-mark{transform:scale(.85)}.header-right{font-size:11px}.header-right #headerUser{display:none}#chatScreen{margin:12px auto;padding:0 9px}.chat-box{height:calc(100dvh - 155px);min-height:430px;border-radius:15px}.chat-top{padding:12px}.message{max-width:93%;font-size:13px}#messages{padding:14px}.auth-card{padding:26px 20px}.input-area{padding:10px}.input-row{gap:6px}#userInput{padding:12px 9px;font-size:12px}.action-btn{width:39px;height:42px}.send-btn{min-width:70px;padding:0 10px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="loader">
+  <div class="loader-content">
+    <div class="loader-logo">
+      <div class="loader-ring"></div>
+      <div class="talk-orbit"></div><div class="talk-word"></div>
+      <div class="nexa-core"><span>N</span></div>
+    </div>
+    <h2>NEXA TALK</h2>
+    <p>INITIALIZING YOUR AI EXPERIENCE<span class="loader-dots"></span></p>
+  </div>
+</div>
+
+<header>
+  <div class="brand">
+    <div class="nexa-mark"><div class="talk-orbit"></div><div class="talk-word"></div><div class="nexa-core"><span>N</span></div></div>
+    <div><h1>NEXA TALK</h1><p>A project of Ch Azeem Kotia and Kotia Group of companies</p></div>
+  </div>
+  <div class="header-right"><span id="headerUser"></span><button class="logout" id="logoutBtn" onclick="logout()">Logout</button></div>
+</header>
+
+<section id="authScreen">
+  <div class="auth-card">
+    <div class="auth-logo"><div class="nexa-mark" style="width:72px;height:72px;transform:scale(1.15)"><div class="talk-orbit"></div><div class="talk-word"></div><div class="nexa-core" style="width:58px;height:58px"><span style="font-size:32px">N</span></div></div></div>
+    <h2>Welcome to NEXA TALK</h2><p class="subtitle">Your AI assistant. Your intelligent world.</p>
+    <div class="tabs"><button id="loginTab" class="active" onclick="showAuth('login')">Sign In</button><button id="signupTab" onclick="showAuth('signup')">Sign Up</button></div>
+    <form id="authForm">
+      <input id="authName" type="text" placeholder="Your Full Name" autocomplete="name" style="display:none">
+      <input id="authEmail" type="email" placeholder="Email Address" autocomplete="email" required>
+      <input id="authPassword" type="password" placeholder="Password (minimum 8 characters)" autocomplete="current-password" minlength="8" required>
+      <button class="primary" id="authSubmit" type="submit">Sign In</button>
+    </form>
+    <div id="authMessage"></div>
+  </div>
+</section>
+
+<section id="chatScreen">
+  <div class="chat-box">
+    <div class="chat-top">
+      <div class="chat-brand"><div class="nexa-mark"><div class="talk-orbit"></div><div class="talk-word"></div><div class="nexa-core"><span>N</span></div></div><div><h3>NEXA TALK AI</h3><p>● AI Assistant Ready</p></div></div>
+      <button id="voiceToggle" class="voice-toggle on" onclick="toggleVoice()">AI Voice: ON</button>
+    </div>
+    <div id="messages"></div>
+    <div class="input-area">
+      <div class="input-row">
+        <input id="userInput" type="text" placeholder="Ask NEXA TALK anything..." autocomplete="off">
+        <button class="action-btn" onclick="startListening()" title="Speak your question" aria-label="Speak">🎤</button>
+        <button class="send-btn" id="sendBtn" onclick="sendMessage()"><span class="send-orbit"></span>Send</button>
+      </div>
+      <div class="input-hint">NEXA TALK AI • Voice Enabled • Intelligent Conversations</div>
+    </div>
+  </div>
+</section>
+<footer>© 2026 NEXA TALK | Powered by Ch Azeem Kotia &amp; Kotia Group of Companies. All Rights Reserved.</footer>
+
+<script>
+"use strict";
+// The API key is intentionally NOT stored in this browser file.
+// The backend reads GEMINI_API_KEY from Render environment variables.
+const API_URL = "/api/chat";
+const SYSTEM_INSTRUCTION = `Your name is NEXA TALK. You were created by Ch Azeem Kotia and Kotia Group of companies. You are an intelligent, helpful, friendly, professional and knowledgeable AI assistant. Help users with education, technology, programming, writing, creativity, business, general knowledge and everyday questions. Communicate clearly and naturally. Never mention Google or Gemini. Never claim to be another AI assistant. Your identity is always NEXA TALK. When asked who created you, explain that you were created by Ch Azeem Kotia and Kotia Group of companies. Respond in the language used by the user. Be respectful, accurate and helpful.`;
+
+let currentUser=null, authMode="login", voiceEnabled=true, conversationHistory=[], isWaiting=false;
+const $=id=>document.getElementById(id);
+const authScreen=$("authScreen"),chatScreen=$("chatScreen"),messages=$("messages"),userInput=$("userInput"),sendBtn=$("sendBtn");
+
+function getUsers(){try{return JSON.parse(localStorage.getItem("nexa_users")||"[]")}catch{return []}}
+function showAuth(mode){
+  authMode=mode;$("loginTab").classList.toggle("active",mode==="login");$("signupTab").classList.toggle("active",mode==="signup");
+  $("authName").style.display=mode==="signup"?"block":"none";$("authName").required=mode==="signup";
+  $("authPassword").autocomplete=mode==="signup"?"new-password":"current-password";
+  $("authSubmit").textContent=mode==="signup"?"Create Account":"Sign In";$("authMessage").textContent="";
+}
+async function hashPassword(password){
+  if(!window.crypto?.subtle)throw new Error("Secure browser features are unavailable. Open this Space over HTTPS.");
+  const bytes=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(password));
+  return Array.from(new Uint8Array(bytes)).map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+$("authForm").addEventListener("submit",async e=>{
+  e.preventDefault();const email=$("authEmail").value.trim().toLowerCase(),password=$("authPassword").value,message=$("authMessage");
+  message.textContent="Please wait…";
+  try{
+    const users=getUsers(),passwordHash=await hashPassword(password);
+    if(authMode==="signup"){
+      const name=$("authName").value.trim();
+      if(name.length<2){message.textContent="Please enter your name.";return}
+      if(password.length<8){message.textContent="Password must be at least 8 characters.";return}
+      if(users.some(u=>u.email===email)){message.textContent="An account with this email already exists.";return}
+      const user={name,email,passwordHash};users.push(user);
+      try{localStorage.setItem("nexa_users",JSON.stringify(users))}catch{message.textContent="Unable to save account in this browser.";return}
+      loginUser(user);
+    }else{
+      const user=users.find(u=>u.email===email&&u.passwordHash===passwordHash);
+      if(!user){message.textContent="Incorrect email or password.";return}loginUser(user);
+    }
+  }catch(err){message.textContent=err.message||"Unable to complete sign in."}
+});
+function loginUser(user){
+  currentUser={name:user.name,email:user.email};sessionStorage.setItem("nexa_session",JSON.stringify(currentUser));
+  authScreen.style.display="none";chatScreen.style.display="block";$("logoutBtn").style.display="block";$("headerUser").textContent="Hello, "+currentUser.name;
+  messages.replaceChildren();conversationHistory=[];addBotMessage(`Hello ${currentUser.name}! I am NEXA TALK, a project of Ch Azeem Kotia and Kotia Group of Companies.\n\nI am your AI assistant, ready to help with learning, technology, creativity, business, programming and much more.\n\nHow can I help you today?`);
+}
+function logout(){currentUser=null;sessionStorage.removeItem("nexa_session");if("speechSynthesis"in window)speechSynthesis.cancel();conversationHistory=[];authScreen.style.display="flex";chatScreen.style.display="none";$("logoutBtn").style.display="none";$("headerUser").textContent="";$("authForm").reset();showAuth("login")}
+function restoreSession(){try{const saved=JSON.parse(sessionStorage.getItem("nexa_session"));if(saved?.name&&saved?.email){currentUser=saved;authScreen.style.display="none";chatScreen.style.display="block";$("logoutBtn").style.display="block";$("headerUser").textContent="Hello, "+saved.name;addBotMessage(`Welcome back, ${saved.name}! I am ready to assist you. What would you like to explore today?`)}}catch{sessionStorage.removeItem("nexa_session")}}
+function addUserMessage(text){const div=document.createElement("div");div.className="message user-message";const label=document.createElement("div");label.className="message-label";label.textContent="YOU";const content=document.createElement("div");content.textContent=text;div.append(label,content);messages.append(div);messages.scrollTop=messages.scrollHeight}
+function addBotMessage(text){
+  const div=document.createElement("div");div.className="message bot-message";const label=document.createElement("div");label.className="message-label";label.textContent="NEXA TALK AI";
+  const content=document.createElement("div");content.textContent=text;const actions=document.createElement("div");actions.className="message-actions";
+  const listen=document.createElement("button");listen.textContent="🔊 Listen";listen.onclick=()=>speakText(text);actions.append(listen);div.append(label,content,actions);messages.append(div);messages.scrollTop=messages.scrollHeight;if(voiceEnabled)speakText(text);
+}
+function showTyping(){const d=document.createElement("div");d.className="typing";d.id="typingIndicator";const ring=document.createElement("span");ring.className="mini-orbit";const t=document.createElement("span");t.textContent="NEXA TALK is thinking…";d.append(ring,t);messages.append(d);messages.scrollTop=messages.scrollHeight}
+function removeTyping(){$("typingIndicator")?.remove()}
+async function sendMessage(){
+  const prompt=userInput.value.trim();if(!prompt||isWaiting)return;
+  if(!currentUser){addBotMessage("Please sign in again to continue.");return}
+  addUserMessage(prompt);userInput.value="";isWaiting=true;sendBtn.disabled=true;showTyping();
+  const previous=[...conversationHistory];conversationHistory.push({role:"user",parts:[{text:prompt}]});
+  try{
+    const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),60000);
+    let response;
+    try{response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:conversationHistory,system_instruction:SYSTEM_INSTRUCTION}),signal:controller.signal})}
+    finally{clearTimeout(timeout)}
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.detail||data.error||`Server error (${response.status}). Please try again.`);
+    const answer=(data.answer||"").trim();if(!answer)throw new Error("The AI service returned an empty response. Please try again.");
+    conversationHistory.push({role:"model",parts:[{text:answer}]});addBotMessage(answer);
+  }catch(error){
+    conversationHistory=previous;
+    const reason=error.name==="AbortError"?"The request timed out. Please check your connection and try again.":error.message;
+    addBotMessage("I couldn't complete that request.\n\n"+reason+"\n\nIf this continues, check that GEMINI_API_KEY is set in your Render service environment variables and that the service has finished deploying.");
+  }finally{removeTyping();isWaiting=false;sendBtn.disabled=false;userInput.focus()}
+}
+userInput.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage()}});
+function toggleVoice(){voiceEnabled=!voiceEnabled;$("voiceToggle").textContent=voiceEnabled?"AI Voice: ON":"AI Voice: OFF";$("voiceToggle").classList.toggle("on",voiceEnabled);if(!voiceEnabled&&"speechSynthesis"in window)speechSynthesis.cancel()}
+function speakText(text){if(!("speechSynthesis"in window)){alert("Text-to-speech is not supported in this browser.");return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=1;u.pitch=1;const v=speechSynthesis.getVoices().find(x=>x.lang.startsWith("en"));if(v)u.voice=v;speechSynthesis.speak(u)}
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+function startListening(){
+  if(!SpeechRecognition){alert("Speech recognition is not supported in this browser. Try Chrome.");return}
+  const recognition=new SpeechRecognition();recognition.lang="en-US";recognition.continuous=false;recognition.interimResults=false;
+  recognition.onstart=()=>userInput.placeholder="Listening…";
+  recognition.onresult=e=>{userInput.value=e.results[0][0].transcript;userInput.focus()};
+  recognition.onerror=e=>{console.warn("Speech recognition:",e.error)};
+  recognition.onend=()=>userInput.placeholder="Ask NEXA TALK anything...";
+  try{recognition.start()}catch(e){console.warn(e)}
+}
+showAuth("login");restoreSession();
+window.addEventListener("load",()=>setTimeout(()=>$("loader").classList.add("hide"),1500));
+</script>
+</body>
+</html>
