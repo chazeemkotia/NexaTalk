@@ -1,0 +1,4 @@
+name = "nexatalk"
+main = "cloudflare-worker/worker.js"
+compatibility_date = "2026-12-24"
+workers_dev = true
