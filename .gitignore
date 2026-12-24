@@ -1,8 +1,10 @@
-__pycache__/
-*.py[cod]
-.venv/
-venv/
-.env
-.env.*
-!.env.example
+.gradle/
+.idea/
+local.properties
+*.iml
+build/
+**/build/
 .DS_Store
+*.jks
+*.keystore
+secrets.properties
